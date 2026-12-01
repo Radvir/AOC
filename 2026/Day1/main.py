@@ -1,18 +1,11 @@
-data = []
+data = {}
 with open("input.txt") as f:
-    lines = f.readlines()
-    data.append([int(lines[0].strip()), 0])
-    for l in range(1, len(lines)):
-        exists = False
-        for n in data:
-            if n[0] == int(lines[l].strip()):
-                n[1] +=1
-                exists = True
-                break
-        if not exists:
-            data.append([int(lines[l].strip()), 0])
+    for l in map(int, f.read().split()):
+        if l in data:
+            data[l] += 1
+        else:
+            data.update({l: 0})
 
-data.sort(key=lambda x: -x[1])
+data = sorted(data.items(), key=lambda x: x[1], reverse=True)
 
-print(data[0][0]*data[1][0]*data[2][0])
-print(data[-1][0]*data[-2][0]*data[-3][0])
+print(f"{data[0][0]*data[1][0]*data[2][0]}\n{data[-1][0]*data[-2][0]*data[-3][0]}")
